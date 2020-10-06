@@ -6,7 +6,7 @@ while avoiding unnecessary output during typical usage.
 
 The level of logging can be controlled via the `MONGOID_LOG_LEVEL` environment variable.
 
-From most critical (and least chatty) to least critical (and most scroll inducing):
+From most critical (least chatty) to least critical (most scroll inducing):
 
 - error
 - warn

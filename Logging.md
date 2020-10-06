@@ -14,7 +14,7 @@ From most critical (and least chatty) to least critical (and most scroll inducin
 - debug
 - trace
 
-If left unset `MONGOID_LOG_LEVEL`, the default setting is **info**.
+If `MONGOID_LOG_LEVEL` is left unset, the default level is **info**.
 
 ## Examples
 
@@ -29,4 +29,4 @@ grift test
 ```
 
 # Notice
-Log outputs may contain sensitive information. Always review your log outputs before sharing them.
+Log outputs should not (but may) contain sensitive information. Always review your log outputs before sharing them.

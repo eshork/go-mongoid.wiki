@@ -1,8 +1,8 @@
-# Logging
+# Log Levels
 
-Mongoid uses [Logrus](https://github.com/Sirupsen/logrus) to write structured logs.
-This allows Mongoid to provide detailed logging when desirable to assist debugging efforts,
-while avoiding unnecessary output during typical usage.
+Mongoid uses [Logrus](https://github.com/Sirupsen/logrus) to write structured logs based on
+log severity and a configurable log threshold. This provides a means for detailed logging
+when desirable, while avoiding unnecessary output during typical usage.
 
 The level of logging can be controlled via the `MONGOID_LOG_LEVEL` environment variable.
 

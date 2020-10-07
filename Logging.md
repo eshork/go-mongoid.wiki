@@ -25,7 +25,7 @@ Run tests with **trace** level logging
 # from within the project root dir
 export MONGOID_LOG_LEVEL=trace
 grift test
-#   (... enjoy your output ...)
+#   (... enjoy the verbose output ...)
 ```
 
 # Notice

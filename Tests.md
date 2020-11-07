@@ -13,6 +13,9 @@ go get github.com/markbates/grift
 # run the test suite via grift
 grift test
 
+# tear down the compose stack, removing the local mongo server
+docker-compose down
+
 # run the test suite, bypassing tests that require a database
 MONGOID_TEST_DB=0 grift test
 ```

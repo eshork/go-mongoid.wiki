@@ -1,15 +1,29 @@
 
-When writing values to the database, the following conversion chart is followed to translate [Go builtin types](https://golang.org/pkg/builtin/) into supported [MongoDB data types](https://docs.mongodb.com/manual/reference/operator/query/type/#document-type-available-types).
+When writing document values to the database, the following conversion chart is followed to translate [Go builtin types](https://golang.org/pkg/builtin/) into supported [MongoDB data types](https://docs.mongodb.com/manual/reference/operator/query/type/#document-type-available-types).
+
+| Go type | MongoDB type | Note                                                                                            |
+|---------|--------------|-------------------------------------------------------------------------------------------------|
+| string  | string       | UTF-8 string                                                                                    |
+| bool    | bool         |                                                                                                 |
+| int     | int/long     | may be 32 or 64 bit depending on Go runtime environment; recommend you use a more explicit type |
+| int32   | int          |                                                                                                 |
+| int64   | long         |                                                                                                 |
+| int16   | int          | stored as 'int' (32-bit signed integer)                                                         |
+| int8    | int          | stored as 'int' (32-bit signed integer)                                                         |
+| float32 | double       | stored as 'double' (64-bit floating point)                                                      |
+| float64 | double       | stored as 'double' (64-bit floating point)                                                      |
 
 
-CHART HERE
+When reading values back from the database, Go struct fields are matched to MongoDB document fields by name ([also refer to field overrides]()) and will be cast as necessary to fit into the destination struct field type. If the same struct definition is used for both reading and writing, this should cause no issue or concern as the result will be deterministic and lossless.
 
-
-When reading values back from the database, struct fields are matched by name (also see field overrides) and will be cast as necessary to fit into the destination struct field type. If the same struct definition is used for both reading and writing, this should cause no issue or concern as the result will be deterministic and lossless.
-
-However, reading a previously stored value from the database into a differently defined struct field may result in type conversions that could lose precision or data if you are not careful. If a potentially lossy conversion takes place, go-mongoid will report the event within the log output. 
+However, reading a previously stored document from the database into a differently defined struct may result in type conversions that could lose precision or data if you are not careful. If a potentially lossy conversion takes place, go-mongoid will report the event within the log output. 
 
 You may also set a paranoid flag to make such events cause a panic instead of simply logging the event. (Maybe this needs to be the other way, where panic is the norm and set flag to make it simply log)
+
+
+Fields of existing documents stored within MongoDB that do not have a corresponding struct field within Go are ignored, but are otherwise preserved for the lifetime of the document during change operations. _You may still read and write these fields independent of the struct definition via dynamic field access methods.(coming soon)_
+
+---
 
 
 go-mongoid stores struct fields within the database using

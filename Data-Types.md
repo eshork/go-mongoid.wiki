@@ -5,7 +5,7 @@ When writing values to the database, the following conversion chart is followed 
 CHART HERE
 
 
-When reading values back from the database, struct fields are matched by name (also see overrides) and will be cast as necessary to fit the destination struct field type. If the same struct definition is used for both reading and writing, this should cause no issue or concern as the result will be deterministic and lossless.
+When reading values back from the database, struct fields are matched by name (also see field overrides) and will be cast as necessary to fit into the destination struct field type. If the same struct definition is used for both reading and writing, this should cause no issue or concern as the result will be deterministic and lossless.
 
 However, reading a previously stored value from the database into a differently defined struct field may result in type conversions that could lose precision or data if you are not careful. If a potentially lossy conversion takes place, go-mongoid will report the event within the log output. 
 

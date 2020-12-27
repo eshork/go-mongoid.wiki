@@ -21,6 +21,7 @@ When writing document values to the database, the following conversion chart is 
 | uint8    | int          | 32-bit signed integer                                                                |
 | error    | string       | UTF-8 string                                                                         |
 | byte     | int          | 'int' (32-bit signed integer)                                                        |
+
 When reading values back from the database, Go struct fields are matched to MongoDB document fields by name ([also refer to field overrides]()) and will be cast as necessary to fit into the destination struct field type. If the same struct definition is used for both reading and writing, this should cause no issue or concern as the result will be deterministic and lossless.
 
 However, reading a previously stored document from the database into a differently defined struct may result in type conversions that could lose precision or data if you are not careful. If a potentially lossy conversion takes place, go-mongoid will report the event within the log output. 

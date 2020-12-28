@@ -1,4 +1,3 @@
-
 When writing documents to the database, the following conversion chart is followed to translate struct fields from [Go builtin types](https://golang.org/pkg/builtin/) into supported [MongoDB data types](https://docs.mongodb.com/manual/reference/operator/query/type/#document-type-available-types).
 
 | Go type | MongoDB type | Note |

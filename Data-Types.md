@@ -2,7 +2,7 @@ When writing documents to the database, the following conversion chart is follow
 
 | Go type | MongoDB type | Note |
 |-|-|-|
-| [mongoid.ObjectID](https://github.com/eshork/go-mongoid/blob/master/objectid.go) | [objectId](https://docs.mongodb.com/manual/reference/bson-type-comparison-order/#objectid) | [BSON ObjectId](https://docs.mongodb.com/manual/reference/bson-types/#objectid) |
+| [mongoid.ObjectID](https://github.com/eshork/go-mongoid/blob/master/objectid.go) | [objectId](https://docs.mongodb.com/manual/reference/bson-type-comparison-order/#objectid) | See the MongoDB documentation on [BSON ObjectId](https://docs.mongodb.com/manual/reference/bson-types/#objectid) for more information about this custom type |
 | [string](https://golang.org/pkg/builtin/#string) | [string](https://docs.mongodb.com/manual/reference/bson-type-comparison-order/#string) |  |
 | [bool](https://golang.org/pkg/builtin/#bool) | [bool](https://docs.mongodb.com/manual/reference/bson-types/) |  |
 | [int](https://golang.org/pkg/builtin/#int) | [int](https://docs.mongodb.com/manual/reference/mongodb-extended-json/#bson.Int32)/[long](https://docs.mongodb.com/manual/reference/mongodb-extended-json/#bson.Int64) | 32 or 64 bit depending on Go environment; recommend using more a explicit integer type if possible |

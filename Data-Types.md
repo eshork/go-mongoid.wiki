@@ -21,8 +21,10 @@ When writing documents to the database, the following conversion chart is follow
 | [error](https://golang.org/pkg/builtin/#error) | [string](https://docs.mongodb.com/manual/reference/bson-type-comparison-order/#string) | stored as UTF-8 string |
 | [byte](https://golang.org/pkg/builtin/#byte) | [int](https://docs.mongodb.com/manual/reference/mongodb-extended-json/#bson.Int32) |  |
 
-When reading documents back from the database, MongoDB fields are matched to Go struct fields by name ([also refer to field overrides]()) and will be cast as necessary to fit into the destination struct field type. If the same struct definition is used for both reading and writing, this should cause no issue or concern as the result will be deterministic and lossless.
+When reading documents back from the database, MongoDB fields are matched to Go struct fields by name ([also refer to field overrides]()) and will be cast as necessary to fit into the destination struct field type. If the same struct definition is used for both reading and writing, this behaviour is deterministic and lossless.
 
-However, reading a previously stored document from the database into a differently defined struct may result in type conversions that could lose precision or data if you are not careful. If a potentially lossy conversion takes place, go-mongoid will report the event within the [log output](Logging) as a warning. _This behaviour may be changed in the future to cause a panic, instead of only logging the event._
+However, reading a previously stored document from the database into a differently defined struct may result in type conversions that could lose precision or data if you are not careful. If a potentially lossy conversion takes place (for example, reading a large 64-bit integer value into a 32-bit integer struct field), go-mongoid will report the event within the [log output](Logging) as a warning. _This behaviour may be changed in the future to cause a panic, instead of only logging the event._
 
-Document fields stored within MongoDB that do not have a corresponding struct field within Go are ignored, but are otherwise preserved for the lifetime of the document during change operations. _You may still read and write these fields independent of the struct definition via dynamic field access methods.(coming soon, [see dynamic field access]())_
+Document fields stored within MongoDB that do not have a corresponding struct field within Go are ignored, but since updates are performed atomically per-field, they will be otherwise preserved for the lifetime of the document.
+
+_**coming soon:** - You may still read and write these hidden fields independent of the struct definition via dynamic field access methods - [see dynamic field access]()_

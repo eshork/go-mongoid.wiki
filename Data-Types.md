@@ -1,6 +1,6 @@
 When writing documents to the database, the following conversion chart is followed to translate struct fields from [Go builtin types](https://golang.org/pkg/builtin/) into supported [MongoDB data types](https://docs.mongodb.com/manual/reference/operator/query/type/#document-type-available-types).
 
-| Go type | MongoDB type | Note |
+| Go type | MongoDB storage type | Note |
 |-|-|-|
 | [mongoid.ObjectID](https://github.com/eshork/go-mongoid/blob/master/objectid.go) | [objectId](https://docs.mongodb.com/manual/reference/bson-type-comparison-order/#objectid) | See the MongoDB documentation on [BSON ObjectId](https://docs.mongodb.com/manual/reference/bson-types/#objectid) for more information about this custom type |
 | [string](https://golang.org/pkg/builtin/#string) | [string](https://docs.mongodb.com/manual/reference/bson-type-comparison-order/#string) |  |

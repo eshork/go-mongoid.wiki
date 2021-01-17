@@ -6,22 +6,22 @@ When writing documents to the database, the following conversion chart is follow
 | [string](https://golang.org/pkg/builtin/#string) | [string](https://docs.mongodb.com/manual/reference/bson-type-comparison-order/#string) |  |
 | [bool](https://golang.org/pkg/builtin/#bool) | [bool](https://docs.mongodb.com/manual/reference/bson-types/) |  |
 | [int](https://golang.org/pkg/builtin/#int) | [int](https://docs.mongodb.com/manual/reference/mongodb-extended-json/#bson.Int32)/[long](https://docs.mongodb.com/manual/reference/mongodb-extended-json/#bson.Int64) | 32 or 64 bit depending on Go environment; recommend using more a explicit integer type if possible |
+| [int8](https://golang.org/pkg/builtin/#int8) | [int](https://docs.mongodb.com/manual/reference/mongodb-extended-json/#bson.Int32) |  |
+| [int16](https://golang.org/pkg/builtin/#int16) | [int](https://docs.mongodb.com/manual/reference/mongodb-extended-json/#bson.Int32) |  |
 | [int32](https://golang.org/pkg/builtin/#int32) | [int](https://docs.mongodb.com/manual/reference/mongodb-extended-json/#bson.Int32) |  |
 | [int64](https://golang.org/pkg/builtin/#int64) | [long](https://docs.mongodb.com/manual/reference/mongodb-extended-json/#bson.Int64) |  |
-| [int16](https://golang.org/pkg/builtin/#int16) | [int](https://docs.mongodb.com/manual/reference/mongodb-extended-json/#bson.Int32) |  |
-| [int8](https://golang.org/pkg/builtin/#int8) | [int](https://docs.mongodb.com/manual/reference/mongodb-extended-json/#bson.Int32) |  |
-| [float32](https://golang.org/pkg/builtin/#float32) | [double](https://docs.mongodb.com/manual/reference/mongodb-extended-json/#bson.Double) |  |
-| [float64](https://golang.org/pkg/builtin/#float64) | [double](https://docs.mongodb.com/manual/reference/mongodb-extended-json/#bson.Double) |  |
-| [rune](https://golang.org/pkg/builtin/#rune) | [int](https://docs.mongodb.com/manual/reference/mongodb-extended-json/#bson.Int32) |  |
 | [uint](https://golang.org/pkg/builtin/#uint) | [long](https://docs.mongodb.com/manual/reference/mongodb-extended-json/#bson.Int64) |  |
+| [uint8](https://golang.org/pkg/builtin/#uint8) | [int](https://docs.mongodb.com/manual/reference/mongodb-extended-json/#bson.Int32) |  |
 | [uint16](https://golang.org/pkg/builtin/#uint16) | [int](https://docs.mongodb.com/manual/reference/mongodb-extended-json/#bson.Int32) |  |
 | [uint32](https://golang.org/pkg/builtin/#uint32) | [long](https://docs.mongodb.com/manual/reference/mongodb-extended-json/#bson.Int64) |  |
 | [uint64](https://golang.org/pkg/builtin/#uint64) | [string](https://docs.mongodb.com/manual/reference/bson-type-comparison-order/#string) | stored as UTF-8 string, otherwise the value is unstorable without value loss potential on the DB side |
-| [uint8](https://golang.org/pkg/builtin/#uint8) | [int](https://docs.mongodb.com/manual/reference/mongodb-extended-json/#bson.Int32) |  |
-| [error](https://golang.org/pkg/builtin/#error) | [string](https://docs.mongodb.com/manual/reference/bson-type-comparison-order/#string) | stored as UTF-8 string |
-| [byte](https://golang.org/pkg/builtin/#byte) | [int](https://docs.mongodb.com/manual/reference/mongodb-extended-json/#bson.Int32) |  |
+| [float32](https://golang.org/pkg/builtin/#float32) | [double](https://docs.mongodb.com/manual/reference/mongodb-extended-json/#bson.Double) |  |
+| [float64](https://golang.org/pkg/builtin/#float64) | [double](https://docs.mongodb.com/manual/reference/mongodb-extended-json/#bson.Double) |  |
 | [complex64](https://golang.org/pkg/builtin/#complex64) | [string](https://docs.mongodb.com/manual/reference/bson-type-comparison-order/#string) |  |
 | [complex128](https://golang.org/pkg/builtin/#complex128) | [string](https://docs.mongodb.com/manual/reference/bson-type-comparison-order/#string) |  |
+| [byte](https://golang.org/pkg/builtin/#byte) | [int](https://docs.mongodb.com/manual/reference/mongodb-extended-json/#bson.Int32) |  |
+| [rune](https://golang.org/pkg/builtin/#rune) | [int](https://docs.mongodb.com/manual/reference/mongodb-extended-json/#bson.Int32) |  |
+
 
 When reading documents back from the database, MongoDB fields are matched to Go struct fields by name ([also refer to field overrides]()) and will be cast as necessary to fit into the destination struct field type. If the same struct definition is used for both reading and writing, this behaviour is deterministic and lossless.
 

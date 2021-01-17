@@ -20,6 +20,8 @@ When writing documents to the database, the following conversion chart is follow
 | [uint8](https://golang.org/pkg/builtin/#uint8) | [int](https://docs.mongodb.com/manual/reference/mongodb-extended-json/#bson.Int32) |  |
 | [error](https://golang.org/pkg/builtin/#error) | [string](https://docs.mongodb.com/manual/reference/bson-type-comparison-order/#string) | stored as UTF-8 string |
 | [byte](https://golang.org/pkg/builtin/#byte) | [int](https://docs.mongodb.com/manual/reference/mongodb-extended-json/#bson.Int32) |  |
+| [complex64](https://golang.org/pkg/builtin/#complex64) | [string](https://docs.mongodb.com/manual/reference/bson-type-comparison-order/#string) |  |
+| [complex128](https://golang.org/pkg/builtin/#complex128) | [string](https://docs.mongodb.com/manual/reference/bson-type-comparison-order/#string) |  |
 
 When reading documents back from the database, MongoDB fields are matched to Go struct fields by name ([also refer to field overrides]()) and will be cast as necessary to fit into the destination struct field type. If the same struct definition is used for both reading and writing, this behaviour is deterministic and lossless.
 

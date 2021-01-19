@@ -17,3 +17,7 @@ type MyDocWithAnIdField struct {
     ID mongoid.ObjectID `bson:"_id"`
 }
 ```
+
+When such an ID field (mongoid.ObjectID type and _id bson field name) exists, its value will be automatically updated according to the document lifecycle. So a new document begins with an ID equal to the zero-value `ObjectID(000000000000000000000000)`. Upon first being persisted (ex, via the Save() operation), if the field contains a zero-value ID then it will be updated with a newly assigned ID value that can be used to retrieve that specific record. This only happens for the _id bson field and for the mongoid.ObjectID type.
+_Note, the ID field can be set to any desired non-zero value prior to saving and that given value will be preserved._
+

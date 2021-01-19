@@ -1,5 +1,5 @@
 You must configure Mongoid prior to performing database operations.
-Currently, you must provide your own mechanism to construct a valid `mongoid.Config`, which then needs to be provided in a subsequent call to `mongoid.Configure()`.
+Currently, you must provide your own mechanism to construct a valid `mongoid.Config{}`, which then needs to be provided by-reference in a subsequent call to `mongoid.Configure()`.
 
 For example:
 

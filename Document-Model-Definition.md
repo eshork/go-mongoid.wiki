@@ -1,6 +1,6 @@
 Despite Mongo being a schema-less database, Mongoid expects documents within a collection to conform to a pre-defined struct format.
 
-The minimum Mongoid document simply inherits from the `mongoid.Base{}` struct type, and is [[registered before use|Document Model Registration]].
+The minimum Mongoid document simply inherits from the `mongoid.Base{}` struct type and is [[registered before use|Document Model Registration]].
 
 ```go
 type MyDoc struct {

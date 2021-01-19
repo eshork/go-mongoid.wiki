@@ -2,10 +2,9 @@ When writing documents to the database, the following conversion chart is follow
 
 | Go type | MongoDB storage type | Note |
 |-|-|-|
-| [mongoid.ObjectID](https://github.com/eshork/go-mongoid/blob/master/objectid.go) | [objectId](https://docs.mongodb.com/manual/reference/bson-type-comparison-order/#objectid) | See the MongoDB documentation on [BSON ObjectId](https://docs.mongodb.com/manual/reference/bson-types/#objectid) for more information about this custom type |
 | [string](https://golang.org/pkg/builtin/#string) | [string](https://docs.mongodb.com/manual/reference/bson-type-comparison-order/#string) |  |
 | [bool](https://golang.org/pkg/builtin/#bool) | [bool](https://docs.mongodb.com/manual/reference/bson-types/) |  |
-| [int](https://golang.org/pkg/builtin/#int) | [int](https://docs.mongodb.com/manual/reference/mongodb-extended-json/#bson.Int32)/[long](https://docs.mongodb.com/manual/reference/mongodb-extended-json/#bson.Int64) | 32 or 64 bit depending on Go environment; recommend using more a explicit integer type if possible |
+| [int](https://golang.org/pkg/builtin/#int) | [int](https://docs.mongodb.com/manual/reference/mongodb-extended-json/#bson.Int32)/[long](https://docs.mongodb.com/manual/reference/mongodb-extended-json/#bson.Int64) | 32 or 64 bit depending on Go environment; recommend using a more explicit integer type if possible |
 | [int8](https://golang.org/pkg/builtin/#int8) | [int](https://docs.mongodb.com/manual/reference/mongodb-extended-json/#bson.Int32) |  |
 | [int16](https://golang.org/pkg/builtin/#int16) | [int](https://docs.mongodb.com/manual/reference/mongodb-extended-json/#bson.Int32) |  |
 | [int32](https://golang.org/pkg/builtin/#int32) | [int](https://docs.mongodb.com/manual/reference/mongodb-extended-json/#bson.Int32) |  |
@@ -14,13 +13,14 @@ When writing documents to the database, the following conversion chart is follow
 | [uint8](https://golang.org/pkg/builtin/#uint8) | [int](https://docs.mongodb.com/manual/reference/mongodb-extended-json/#bson.Int32) |  |
 | [uint16](https://golang.org/pkg/builtin/#uint16) | [int](https://docs.mongodb.com/manual/reference/mongodb-extended-json/#bson.Int32) |  |
 | [uint32](https://golang.org/pkg/builtin/#uint32) | [long](https://docs.mongodb.com/manual/reference/mongodb-extended-json/#bson.Int64) |  |
-| [uint64](https://golang.org/pkg/builtin/#uint64) | [string](https://docs.mongodb.com/manual/reference/bson-type-comparison-order/#string) | stored as UTF-8 string, otherwise the value is unstorable without value loss potential on the DB side |
+| [uint64](https://golang.org/pkg/builtin/#uint64) | [string](https://docs.mongodb.com/manual/reference/bson-type-comparison-order/#string) | stored as UTF-8 string; Mongo DB doesn't have a 64-bit unsigned integer field type |
 | [float32](https://golang.org/pkg/builtin/#float32) | [double](https://docs.mongodb.com/manual/reference/mongodb-extended-json/#bson.Double) |  |
 | [float64](https://golang.org/pkg/builtin/#float64) | [double](https://docs.mongodb.com/manual/reference/mongodb-extended-json/#bson.Double) |  |
 | [complex64](https://golang.org/pkg/builtin/#complex64) | [string](https://docs.mongodb.com/manual/reference/bson-type-comparison-order/#string) |  |
 | [complex128](https://golang.org/pkg/builtin/#complex128) | [string](https://docs.mongodb.com/manual/reference/bson-type-comparison-order/#string) |  |
 | [byte](https://golang.org/pkg/builtin/#byte) | [int](https://docs.mongodb.com/manual/reference/mongodb-extended-json/#bson.Int32) |  |
 | [rune](https://golang.org/pkg/builtin/#rune) | [int](https://docs.mongodb.com/manual/reference/mongodb-extended-json/#bson.Int32) |  |
+| [mongoid.ObjectID](https://github.com/eshork/go-mongoid/blob/master/objectid.go) | [objectId](https://docs.mongodb.com/manual/reference/bson-type-comparison-order/#objectid) | See the MongoDB documentation on [BSON ObjectId](https://docs.mongodb.com/manual/reference/bson-types/#objectid) for more information about this database field type |
 
 
 When reading documents back from the database, MongoDB fields are matched to Go struct fields by name ([also refer to field overrides]()) and will be cast as necessary to fit into the destination struct field type. If the same struct definition is used for both reading and writing, this behaviour is deterministic and lossless.

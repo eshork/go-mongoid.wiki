@@ -5,7 +5,7 @@ var *mongoid.Result result
 result = MyDocuments.Find("some_id")
 ```
 
-The `mongoid.Result` struct type has methods that offer access to the documents within the query result set:
+The `mongoid.Result` struct type has methods that provide access to the documents within the query result set:
 - `One() IDocumentBase`
 - `First() IDocumentBase`
 - `Last() IDocumentBase`

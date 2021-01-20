@@ -14,7 +14,8 @@ The `mongoid.Result` struct type has methods that provide access to the document
 - `ToAry() []IDocumentBase`
 - `ForEach(fn func(IDocumentBase) error) error`
 
-The return value of these methods is `IDocumentBase`, but can be generally expected to easily typecast into the previously registered struct type.
+The return value of these methods is `IDocumentBase` and can be generally expected to easily typecast into the previously registered struct type.
+
 ```
 document := result.First().(*MyDocument)
 ```

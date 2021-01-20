@@ -33,4 +33,6 @@ func init() {
 
 ```
 
+The value returned by `mongoid.Register()` is a struct handle with methods that begin new basic operations, such as Find() and New(). If you prefer not to export this document model handle from your Go module, other Go modules can retrieve it again by struct type name via `mongoid.Model("YourModelName")`, as well as the shortened alias `mongoid.M("YourModelName")`. Beware that the lookup behavior is undefined when multiple document models across different Go modules are registered under what is otherwise the same type name.
+
 Additional examples can be found in the [examples/](https://github.com/eshork/go-mongoid/tree/master/examples) directory.

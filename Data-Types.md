@@ -30,3 +30,6 @@ However, reading a previously stored document from the database into a different
 Document fields stored within MongoDB that do not have a corresponding struct field within Go are ignored, but since updates are performed atomically per-field, they will be otherwise preserved for the lifetime of the document.
 
 _**coming soon:** - You may still read and write these hidden fields independent of the struct definition via dynamic field access methods - [see dynamic field access]()_
+
+## Pointers (Optional Fields)
+Pointer field types represent optional fields of their element type. When a pointer field value is set to `nil`, the field is considered unset, and the next document save or update will set the field to `null` within the database.

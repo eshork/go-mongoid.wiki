@@ -32,6 +32,4 @@ Document fields stored within MongoDB that do not have a corresponding struct fi
 _**coming soon:** - You may still read and write these hidden fields independent of the struct definition via dynamic field access methods - [see dynamic field access]()_
 
 ## Pointers (Optional Fields)
-Pointer field types represent optional fields of their element type. When a pointer field is set to `nil`, the field is considered unset, and the next document save or update will set the field to `null` within the database.
-
-When a pointer field points to a value, the concrete value is stored in the database upon persist operations (as would expected). Conversely, when a pointer field is read from the database, an object of the appropriate type will be created as needed.
+Pointer field types represent optional fields of their element type. When a pointer field is set to `nil`, the field is considered unset, and the next document save or update will set the field to `null` within the database. When a pointer field points to a value, the concrete value pointed to is the value stored in the database upon persist operations. Conversely, when a pointer field is read from the database, an object of the appropriate type will be created as needed to represent the read value.

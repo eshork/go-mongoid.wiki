@@ -9,7 +9,7 @@ type MyDoc struct {
 }
 ```
 
-Even this most basic object, which seems to have no fields, will still be individually storable and retrievable, because `_id` field of ObjectID type is implicitly added to all records by the database when the field is not explicitly defined. To have a bit more control over the `_id` field, you can explicitly assign that field name to a native struct field.
+Even this most basic object, which seems to have no fields, will still be individually storable and retrievable. This is because an `_id` field of [ObjectID](https://github.com/eshork/go-mongoid/search?q=objectid) type is implicitly added to all records whenever a field by that name is not explicitly defined. To have a bit more control over the `_id` field, you can explicitly assign that field name to a native Go struct field.
 
 _The recommended field type is ObjectID, but other types should theoretically be possible, perhaps with some additional work._
 

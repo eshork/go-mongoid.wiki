@@ -12,7 +12,7 @@ type MyDoc struct {
 This basic object will still be individually storable and retrievable, because an `_id` field of [ObjectID](https://github.com/eshork/go-mongoid/search?q=objectid) type is implicitly added to all records whenever a field by that name is not explicitly defined. To have a bit more control over the `_id` field, you can explicitly assign that bson field name to a native Go struct field.
 
 ```go
-type MyDocWithAnIdField struct {
+type MyDoc struct {
     mongoid.Base
     ID mongoid.ObjectID `bson:"_id"`
 }
@@ -24,3 +24,17 @@ When an ID field exists, its value will be updated according a basic document li
 
 _Note: The ID field can be set to any desired non-zero value prior to saving and that given value will be preserved._
 
+## Additional Fields
+
+You can define additional struct fields as desired, using any concrete Go type (numbers, strings, etc). 
+Fields that are exported (begin with a capital letter) will be written to the database when the document is saved. Go field types are converted into the most appropriate MongoDB field type according to the [[Data Types conversion chart|Data Types]].
+
+```go
+type MyDoc struct {
+    mongoid.Base
+    ID mongoid.ObjectID `bson:"_id"`
+    SomeNumberField int
+    MyStringField string
+    AnOptionalField *string
+}
+```

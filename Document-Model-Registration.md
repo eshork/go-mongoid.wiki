@@ -1,6 +1,6 @@
 You must register your models with Mongoid for it to know about them. Model registration can technically occur either before or after [[Configuration|Configuration]] has occurred, but it seems easiest to let it occur naturally as a byproduct of module initialization.
 
-For example, you could register as part of scope variable assignment
+For example, you could register by way of global scope variable assignment
 
 ```go
 import mongoid "https://github.com/eshork/go-mongoid"
@@ -14,7 +14,7 @@ type MyDocument struct {
 var MyDocuments = mongoid.Register(&MyDocument{})
 ```
 
-Alternatively, you can register within a module init function
+Alternatively, you could register within a module init function
 
 ```go
 import mongoid "https://github.com/eshork/go-mongoid"
@@ -33,6 +33,6 @@ func init() {
 
 ```
 
-The value returned by `mongoid.Register()` is a struct handle with methods that begin new basic operations, such as Find() and New(). If you prefer not to export this document model handle from your Go module, other Go modules can retrieve it again by struct type name via `mongoid.Model("YourModelName")`, as well as the shortened alias `mongoid.M("YourModelName")`. Beware that the lookup behavior is undefined when multiple document models across different Go modules are registered under what is otherwise the same type name.
+The value returned by `mongoid.Register()` is a struct handle with methods that begin new basic operations, such as Find() and New(). If you prefer not to export this document model handle from your Go module, other Go modules can retrieve it again by struct type name via `mongoid.Model("YourModelName")`, as well as the shortened alias `mongoid.M("YourModelName")`. Be aware that the lookup behavior is undefined when multiple document models across different Go modules are registered under what is otherwise the same type name.
 
 Additional examples can be found in the [examples/](https://github.com/eshork/go-mongoid/tree/master/examples) directory.

@@ -3,4 +3,4 @@
 
 This wiki should eventually hold useful information to help new users get started.
 
-It's a work in progress. Some pages exist; see right side. Keep checking back. More soon.
+It's a work in progress. Some pages exist; refer to the sidebar. Keep checking back. More soon.
